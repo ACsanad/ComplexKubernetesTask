@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+  <meta charset="UTF-8">
+  <title>Kubernetes házi</title>
+</head>
+<body>
+  <h1>Kubernetes házi</h1>
+
+  <button onclick="call('/api/message')">Üzenet lekérése</button>
+  <button onclick="call('/api/info')">Backend információ</button>
+  <button onclick="call('/api/compute?seconds=5')">CPU égetés (5 s)</button>
+
+  <pre id="out">Kattints valamelyik gombra.</pre>
+
+  <script>
+    async function call(path) {
+      const out = document.getElementById('out');
+      out.textContent = 'Kérés: ' + path + ' ...';
+      try {
+        const r = await fetch(path);
+        out.textContent = JSON.stringify(await r.json(), null, 2);
+      } catch (e) {
+        out.textContent = 'Hiba: ' + e;
+      }
+    }
+  </script>
+</body>
+</html>
