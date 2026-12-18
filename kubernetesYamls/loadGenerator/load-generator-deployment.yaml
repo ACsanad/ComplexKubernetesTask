@@ -14,7 +14,7 @@ spec:
     spec:
       containers:
         - name: load-generator
-          image: python-homework:1.0
+          image: acsanadar/python-homework:1.0
           env:
             - {name: APP_MODE, value: "load-generator"}
           envFrom:
