@@ -1,6 +1,6 @@
 python:
   image:
-    repository: python-homework
+    repository: acsanadar/python-homework
     tag: "1.0"
   replicas: 2
   containerPort: 5000
