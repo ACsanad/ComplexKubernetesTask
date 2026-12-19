@@ -1,0 +1,41 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: python-backend
+  labels:
+    app: python-backend
+spec:
+  # Figyelem: minden `helm upgrade` visszaállítja erre az értékre a replikaszámot,
+  # utána a HPA újra átveszi az irányítást.
+  replicas: {{ .Values.python.replicas }}
+  selector:
+    matchLabels:
+      app: python-backend
+  template:
+    metadata:
+      labels:
+        app: python-backend
+    spec:
+      containers:
+        - name: python-backend
+          image: {{ include "webapp.pythonImage" . | quote }}
+          imagePullPolicy: {{ .Values.python.image.pullPolicy }}
+          env:
+            - name: APP_MODE
+              value: "server"
+          ports:
+            - containerPort: {{ .Values.python.containerPort }}
+          readinessProbe:
+            httpGet:
+              path: /health
+              port: {{ .Values.python.containerPort }}
+            initialDelaySeconds: {{ .Values.python.probes.initialDelaySeconds }}
+            periodSeconds: {{ .Values.python.probes.periodSeconds }}
+          livenessProbe:
+            httpGet:
+              path: /health
+              port: {{ .Values.python.containerPort }}
+            initialDelaySeconds: {{ .Values.python.probes.initialDelaySeconds }}
+            periodSeconds: {{ .Values.python.probes.periodSeconds }}
+          resources:
+            {{- toYaml .Values.python.resources | nindent 12 }}
