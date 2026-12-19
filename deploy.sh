@@ -1,7 +1,7 @@
 set -euo pipefail
 
 RELEASE="webapp"
-NAMESPACE="${NAMESPACE:-webapp}"
+NAMESPACE="eobpmf"
 CHART_DIR="$(cd "$(dirname "$0")" && pwd)/helm/webapp"
 
 if ! command -v helm >/dev/null 2>&1; then
